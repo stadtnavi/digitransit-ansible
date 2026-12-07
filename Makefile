@@ -1,4 +1,4 @@
-.PHONY: vagrant staging production tileserver infrastructure
+.PHONY: vagrant dev monitoring production productionnorth tileserver infrastructure
 .PRECIOUS: tileserver/%.osm.pbf
 
 # ansible
@@ -18,9 +18,6 @@ vagrant: galaxy-install
 	vagrant up
 	vagrant provision
 
-staging: galaxy-install
-	${PLAYBOOK_CMD} -i staging digitransit.yml
-
 production: galaxy-install
 	${PLAYBOOK_CMD} -i production digitransit.yml
 
@@ -36,8 +33,6 @@ monitoring: galaxy-install
 dev: galaxy-install
 	${PLAYBOOK_CMD} -i dev digitransit.yml
 
-beta: galaxy-install
-	${PLAYBOOK_CMD} -i beta digitransit.yml
 
 # tileserver
 
